@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ভূমির পরিমাপ ক্যালকুলেটর | Land Area Converter</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary: #2563EB;
+      --secondary: #059669;
+      --bg: #F3F4F6;
+      --card-bg: #FFFFFF;
+      --text-main: #1F2937;
+      --text-muted: #6B7280;
+      --border: #E5E7EB;
+      --highlight-bg: #EFF6FF;
+      --highlight-border: #3B82F6;
+    }
+
+    body {
+      font-family: 'Poppins', 'Tiro Bangla', sans-serif;
+      background-color: var(--bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .calculator-card {
+      background-color: var(--card-bg);
+      padding: 35px 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+      max-width: 480px;
+      width: 100%;
+    }
+
+    /* Headings */
+    .main-title {
+      font-size: 24px;
+      text-align: center;
+      margin: 0 0 5px 0;
+      background: linear-gradient(135deg, #2563EB, #10B981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-main);
+      font-size: 15px;
+      margin: 0 0 5px 0;
+      font-weight: 600;
+    }
+
+    .dev-title {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      margin: 0 0 30px 0;
+      font-weight: 400;
+    }
+
+    .author-link {
+      color: #E11D48;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .author-link:hover {
+      color: #BE123C;
+    }
+
+    /* Input Fields */
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    input[type="number"], select {
+      width: 100%;
+      padding: 14px 15px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      color: var(--text-main);
+      font-family: inherit;
+      box-sizing: border-box;
+      background-color: #FAFAFA;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    input[type="number"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background-color: #FFF;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    /* Hide Number Arrows */
+    input[type="number"]::-webkit-inner-spin-button, 
+    input[type="number"]::-webkit-outer-spin-button { 
+      -webkit-appearance: none; 
+      margin: 0; 
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    /* Results Section */
+    .results-container {
+      margin-top: 25px;
+      display: none; /* Hidden until valid input */
+      animation: slideDown 0.4s ease;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .main-result-box {
+      background: linear-gradient(to right, #EFF6FF, #F0FDF4);
+      border: 2px solid var(--highlight-border);
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.1);
+    }
+
+    .main-result-title {
+      font-size: 14px;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .main-result-value {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #1D4ED8, #047857);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      word-break: break-word;
+    }
+
+    .main-result-unit {
+      font-size: 16px;
+      color: var(--text-main);
+      font-weight: 600;
+      margin-top: 5px;
+    }
+
+    .other-results-title {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 5px;
+    }
+
+    .other-result-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background-color: #F9FAFB;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    .other-result-item .val {
+      font-weight: 600;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator-card">
+    <h1 class="main-title">ভূমির পরিমাপ ক্যালকুলেটর<br>Land Area Converter</h1>
+    <p class="subtitle">West Bengal Standard (ROR/Deeds)</p>
+    <p class="dev-title">Developed by <a href="https://www.facebook.com/NasimAktar786" target="_blank" class="author-link">Nasim Aktar</a></p>
+
+    <div class="input-group">
+      <label for="inputValue">মান দিন | Enter Value</label>
+      <input type="number" id="inputValue" step="any" placeholder="0.00" min="0">
+    </div>
+
+    <div class="input-group">
+      <label for="fromUnit">এই পরিমাপ থেকে | From Unit</label>
+      <select id="fromUnit">
+        <option value="satak">শতক (Satak/Decimal)</option>
+        <option value="katha">কাঠা (Katha)</option>
+        <option value="bigha">বিঘা (Bigha)</option>
+        <option value="acre">একর (Acre)</option>
+        <option value="hectare">হেক্টর (Hectare)</option>
+        <option value="sqft">বর্গফুট (Square Feet)</option>
+      </select>
+    </div>
+
+    <div class="input-group">
+      <label for="toUnit">এই পরিমাপে | To Unit</label>
+      <select id="toUnit">
+        <option value="katha">কাঠা (Katha)</option>
+        <option value="satak">শতক (Satak/Decimal)</option>
+        <option value="bigha">বিঘা (Bigha)</option>
+        <option value="acre">একর (Acre)</option>
+        <option value="hectare">হেক্টর (Hectare)</option>
+        <option value="sqft">বর্গফুট (Square Feet)</option>
+      </select>
+    </div>
+
+    <div id="resultsContainer" class="results-container">
+      
+      <div class="main-result-box">
+        <div class="main-result-title">রূপান্তরিত মান (Converted Value)</div>
+        <div class="main-result-value" id="mainOutputValue">0.00</div>
+        <div class="main-result-unit" id="mainOutputUnit">--</div>
+      </div>
+
+      <div class="other-results-title">অন্যান্য এককে মান (Other Units):</div>
+      <div id="otherResultsList">
+        </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    // West Bengal Standard Conversion Rates relative to Square Feet
+    const unitsData = {
+      satak: { name: "শতক (Satak/Decimal)", sqft: 435.6 },
+      katha: { name: "কাঠা (Katha)", sqft: 720 },
+      bigha: { name: "বিঘা (Bigha)", sqft: 14400 },
+      acre: { name: "একর (Acre)", sqft: 43560 },
+      hectare: { name: "হেক্টর (Hectare)", sqft: 107639.104 },
+      sqft: { name: "বর্গফুট (Square Feet)", sqft: 1 }
+    };
+
+    const inputField = document.getElementById('inputValue');
+    const fromSelect = document.getElementById('fromUnit');
+    const toSelect = document.getElementById('toUnit');
+    const resultsContainer = document.getElementById('resultsContainer');
+    
+    // Formatting function to clean up long decimals
+    function formatNumber(num) {
+      if (Number.isInteger(num)) return num;
+      // Show up to 4 decimal places, but strip trailing zeros
+      return parseFloat(num.toFixed(4)); 
+    }
+
+    function calculateConversion() {
+      const val = parseFloat(inputField.value);
+      
+      // Hide results if input is empty or invalid
+      if (isNaN(val) || val < 0 || inputField.value.trim() === "") {
+        resultsContainer.style.display = 'none';
+        return;
+      }
+
+      const fromKey = fromSelect.value;
+      const toKey = toSelect.value;
+
+      // 1. Convert Input to Base Unit (Square Feet)
+      const baseSqFt = val * unitsData[fromKey].sqft;
+
+      // 2. Calculate the Desired "To Unit" target
+      const targetValue = baseSqFt / unitsData[toKey].sqft;
+
+      // Update Main Highlighted Box
+      document.getElementById('mainOutputValue').innerText = formatNumber(targetValue);
+      document.getElementById('mainOutputUnit').innerText = unitsData[toKey].name;
+
+      // 3. Calculate and display all OTHER units
+      const otherResultsList = document.getElementById('otherResultsList');
+      otherResultsList.innerHTML = ""; // clear previous
+
+      for (const [key, data] of Object.entries(unitsData)) {
+        // Skip the unit that is currently in the Main Result Box
+        if (key !== toKey) {
+          const convertedVal = baseSqFt / data.sqft;
+          
+          const div = document.createElement('div');
+          div.className = 'other-result-item';
+          div.innerHTML = `
+            <span>${data.name}</span>
+            <span class="val">${formatNumber(convertedVal)}</span>
+          `;
+          otherResultsList.appendChild(div);
+        }
+      }
+
+      // Show the results beautifully
+      resultsContainer.style.display = 'block';
+    }
+
+    // Event Listeners: Triggers instantly on any tap, type, or selection change
+    inputField.addEventListener('input', calculateConversion);
+    fromSelect.addEventListener('change', calculateConversion);
+    toSelect.addEventListener('change', calculateConversion);
+  </script>
+</body>
+</html>
